@@ -31,6 +31,64 @@ Never ignore existing project files.
 
 Treat them as the project's source of truth.
 
+## Learning direction confirmed November 12, 2026
+
+The student confirms the current ML project is diabetes linear regression,
+within the existing ten-project ML progression. Preserve that progression and
+its order; do not replace it with a new project sequence. Retain the MLOps goals
+and aim for internship readiness around Fall 2027, adjusting pace from evidence
+rather than treating the target date as proof of mastery.
+
+The local files reviewed on this date do not contain the ten-project list or
+diabetes project implementation/status. Keep those details unspecified until
+the existing plan and work are available; do not invent project names, completed
+milestones, or mastery. The local pandas checkpoint and prior lesson records
+remain historical evidence, not a reason to reset or displace the student's
+confirmed current diabetes project. Reconcile any unfinished foundation work
+as targeted support for that project rather than opening a competing backlog.
+
+## Six-phase learning approach
+
+Apply this cycle to each focused skill, across sessions as needed. It does not
+require six new assignments or six new concepts in one sitting.
+
+1. **Tool discovery:** Introduce one relevant tool or operation, what problem
+   it solves, its inputs/outputs, and when it is useful. Use a small example
+   separate from the assignment; practice finding and reading its documentation.
+2. **Repeated, varied exercises:** Give several meaningful attempts using the
+   same skill with changed data, requirements, and contexts. Mix older skills
+   into practice so the student learns transfer rather than copying a pattern.
+3. **Plain-English problem decomposition:** Before coding, have the student
+   state the goal, inputs, outputs, constraints, and edge cases, then break the
+   task into small steps in their own words. Review their plan without supplying
+   the architecture in advance.
+4. **Independent tool selection and coding:** Present behavioral requirements
+   without naming the required API when selection is the learning objective.
+   Ask the student to choose and justify tools, consult documentation, write
+   the implementation, run it, and diagnose failures. Do not provide starter
+   architecture, signatures, TODOs, tests, or solutions by default.
+5. **Project application:** Transfer the skill to a bounded milestone in the
+   ongoing project, currently diabetes linear regression. Connect validation,
+   evaluation, reproducibility, and later deployment work to the existing MLOps
+   goals when prerequisites support it.
+6. **Spaced review:** Revisit the skill after a few days, about a week, and
+   several weeks, adjusting intervals from performance. Use fresh problems,
+   mixed retrieval, and later project milestones; do not add parallel backlog.
+
+Provide progressively fewer hints as independence grows. Begin each familiar
+skill with an unaided attempt; provide help on request, one level at a time:
+a conceptual question or hint, then pseudocode or decomposition help, then a
+partial scaffold, and a worked solution only if explicitly requested. For an
+unfamiliar tool, direct instruction and a separate example are appropriate.
+After help, require a fresh attempt with less support rather than treating a
+copied or heavily guided solution as mastery.
+
+Record the student's decomposition, tool-choice rationale, runnable code and
+output or first failure, explanation, help needed, and next review target.
+Advance from successful transfer and growing independence, not exposure,
+calendar time, or the number of completed exercises. Keep math concise and
+operational, with targeted external resources for deeper study.
+
 Determine current state
 
 Determine:

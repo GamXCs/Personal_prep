@@ -1,5 +1,29 @@
 # Grad School Prep
 
+## Learning direction confirmed November 12, 2026
+
+The student confirms the current ML project is diabetes linear regression,
+within the existing ten-project ML progression. Preserve that progression and
+its order; do not replace it with a new project sequence. Retain the MLOps goals
+and aim for internship readiness around Fall 2027, adjusting pace from evidence
+rather than treating the target date as proof of mastery.
+
+The local files reviewed on this date do not contain the ten-project list or
+diabetes project implementation/status. Keep those details unspecified until
+the existing plan and work are available; do not invent project names, completed
+milestones, or mastery. The local pandas checkpoint and prior lesson records
+remain historical evidence, not a reason to reset or displace the student's
+confirmed current diabetes project. Reconcile any unfinished foundation work
+as targeted support for that project rather than opening a competing backlog.
+
+Use the six-phase approach in `advisor-instructions.md`: tool discovery;
+repeated varied exercises; plain-English decomposition; independent tool
+selection and coding; project application; and spaced review. Reduce hints
+progressively, teach one unfamiliar layer at a time, and assess fresh attempts
+rather than copied solutions. Record the plan, tool rationale, code/output,
+help needed, and next review target alongside completion evidence.
+
+
 A cumulative graduate-school prep curriculum for AI, machine learning, data science, and applied math, combining Python, mathematics, algorithms, technical reading, and problem-first coding exercises.
 
 ## Purpose
@@ -18,7 +42,7 @@ independent practice/debugging/review (60–90 minutes), and Friday application
 to the ongoing project (90–120 minutes). Work is organized around monthly
 objectives, with every fourth week used as an independent checkpoint.
 
-**Current scheduling status:** Lesson 12's core pandas work was completed and
+**Historical local scheduling status (through November 11, 2026):** Lesson 12's core pandas work was completed and
 reviewed on September 27. Lesson 11's valid NumPy pipeline is complete: it performs both axis
 reductions, aligned filtering, top-student identity recovery, column
 standardization, invariant checks, and formatted presentation. Lesson 12 now
@@ -97,6 +121,19 @@ aggregation, and SQL-style data reasoning.
 - [lesson-19-axis-contract-example.py](lesson-19-axis-contract-example.py): executable axis and matrix-contract example
 
 ## Current Status
+
+As of Saturday, November 21, 2026:
+
+- Lesson 13 is complete by reviewed core implementation and explicit
+  student-requested advancement. `lesson_8_csv_code.py` now performs validated
+  schema-driven loading, copy-before-transform evaluation, and a one-pass
+  summary with the expected results: count `8`, MSE `4.234375`, mean residual
+  `-1.75`, within-five count `8`, and worst student `Ben`. The separate
+  presentation function, saved malformed run, and reflection were explicitly
+  deferred as non-blocking documentation/presentation work. The historical
+  September checkpoint will not be reopened as a parallel backlog; the next
+  focused lesson should connect naturally to the confirmed diabetes regression
+  project.
 
 As of Monday, November 9, 2026:
 
@@ -527,11 +564,11 @@ As of Monday, August 31, 2026:
 
 ## Suggested Workflow
 
-1. Read the current lesson file.
-2. Work the math by hand first.
-3. Complete the Python exercise in the starter file.
-4. Save your outputs, derivations, and notes.
-5. Use those artifacts to decide whether to reinforce or advance.
+1. Review the current project milestone and discover the relevant tool.
+2. Practice the skill with varied exercises and decompose the task in plain English.
+3. Choose tools and implement independently; request staged hints when needed.
+4. Apply the skill to the current project and save code, output, reasoning, and help needed.
+5. Schedule spaced review and use independent transfer evidence to reinforce or advance.
 
 ## Current Focus
 

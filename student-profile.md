@@ -1,6 +1,30 @@
 # Student Profile
 
-Last updated: 2026-07-27
+## Learning direction confirmed November 12, 2026
+
+The student confirms the current ML project is diabetes linear regression,
+within the existing ten-project ML progression. Preserve that progression and
+its order; do not replace it with a new project sequence. Retain the MLOps goals
+and aim for internship readiness around Fall 2027, adjusting pace from evidence
+rather than treating the target date as proof of mastery.
+
+The local files reviewed on this date do not contain the ten-project list or
+diabetes project implementation/status. Keep those details unspecified until
+the existing plan and work are available; do not invent project names, completed
+milestones, or mastery. The local pandas checkpoint and prior lesson records
+remain historical evidence, not a reason to reset or displace the student's
+confirmed current diabetes project. Reconcile any unfinished foundation work
+as targeted support for that project rather than opening a competing backlog.
+
+Use the six-phase approach in `advisor-instructions.md`: tool discovery;
+repeated varied exercises; plain-English decomposition; independent tool
+selection and coding; project application; and spaced review. Reduce hints
+progressively, teach one unfamiliar layer at a time, and assess fresh attempts
+rather than copied solutions. Record the plan, tool rationale, code/output,
+help needed, and next review target alongside completion evidence.
+
+
+Last updated: 2026-11-12
 
 This file is the working student profile for the Grad School Prep project. It is synthesized from prior Grad School Prep planning conversations and current project artifacts. Treat it as durable context, but revise it whenever completed work shows that an assumption is inaccurate or outdated.
 
@@ -97,10 +121,11 @@ Teaching should:
 
 Preferred progression:
 
-1. Solve by hand.
-2. Attempt the coding problem independently.
-3. Ask for hints, debugging help, or a partial walkthrough if stuck.
-4. Optimize later if useful.
+1. Discover a relevant tool and practice it in varied small problems.
+2. Decompose the task in plain English before implementation.
+3. Choose tools and code independently, consulting documentation as needed.
+4. Ask for progressively staged help if stuck, then retry with fewer hints.
+5. Apply the skill to the ongoing project and revisit it through spaced review.
 
 ### Curriculum-format feedback
 
@@ -216,7 +241,10 @@ Current scheduling preference:
 - Advance only when there is evidence of successful completion.
 - Reduce workload when the school schedule becomes crowded; sustainability matters more than nominal lesson count.
 
-## Current project state assumptions
+## Historical project state assumptions — September 13, 2026
+
+The November 12 learning direction above supersedes this older active-project
+assumption; retain the following as historical context.
 
 - Lesson 12 is the canonical active lesson as of September 13, 2026.
 - The active submission is `lesson_12_pandas_exam_report.py`. Lesson 11's valid

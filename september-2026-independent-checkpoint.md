@@ -23,6 +23,288 @@ A smaller mean absolute error (MAE) means predictions are closer to the known
 targets on average. Model selection should use validation data; test data is a
 final, less-biased check rather than a tuning resource.
 
+## Friday project application — November 20
+
+There is new work in the historical `lesson_8_csv_code.py`: the loader runs,
+`evaluate_data` copies complete records before adding prediction fields, and a
+one-pass summary has been started. Preserve that work, but do not continue it
+today. Its incomplete summary is not a second active assignment. No checkpoint
+script, saved output, traceback, or local diabetes-project implementation is
+available, so this checkpoint remains the only active artifact.
+
+Use 90–120 minutes to transfer the same **load → transform → inspect one
+complete observation** pattern into pandas. Work only in
+`september_checkpoint_model_report.py` and save after every run.
+
+Before coding, write four lines in your own words:
+
+- the input table;
+- the derived value you will add;
+- the complete observation you will inspect;
+- why that observation must retain its model and split labels.
+
+Then complete these boundaries in order:
+
+1. Load `september-checkpoint-model-results.csv`. Print the returned object's
+   type, shape, and ordered column labels. Run and save. Confirm `(12, 5)`.
+2. Add one vectorized `AbsoluteError` column using the existing `Actual` and
+   `Predicted` columns. Print the resulting shape and ordered labels. Run and
+   save. Confirm 12 rows and 6 columns.
+3. Select the whole row where `RunID == "r06"`. Print it with every field and
+   confirm `Actual = 94`, `Predicted = 84`, and `AbsoluteError = 10`.
+
+At the first traceback or unexpected value, stop adding code. Save the script
+and the complete output, then identify the failing operation from the final
+traceback line. A partial script plus the last correct output or first complete
+failure is valid submission evidence.
+
+Only after boundary 3 works, add three short comments explaining how the same
+operations would support the confirmed diabetes linear-regression project:
+load a prediction table, derive a per-row error, and retain one complete
+observation for failure analysis. Keep this generic because the project's
+actual implementation and schema are not present locally.
+
+Retrieval review:
+
+- In the historical core-Python transformation, why does copying a dictionary
+  before adding prediction fields protect the source record?
+- What is the pandas analogue of adding the same derived field to every record?
+- Why must the `r06` filter be applied to the whole DataFrame rather than to
+  detached columns?
+
+For `n` rows, loading, vectorized error derivation, and Boolean selection are
+each `O(n)` time. The derived column and Boolean mask each use `O(n)` additional
+storage. In ML behavior, per-row errors support failure analysis, while model
+selection must still use aggregate validation evidence rather than one extreme
+row. In database terms, the final selection resembles `WHERE RunID = 'r06'`.
+
+If syntax blocks progress, consult only the pandas
+[`DataFrame.assign` documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html)
+and answer: does assigning a new column change the number or identity of rows?
+Ask for one conceptual hint before requesting pseudocode or a scaffold.
+
+Acceptance criteria:
+
+- `september_checkpoint_model_report.py` is the only active coding artifact;
+- it reads the supplied CSV instead of copying rows into code;
+- the derived column is vectorized and preserves all 12 observations;
+- the selection prints one complete labeled `r06` observation;
+- the submission contains the last correct output or first complete failure;
+- project-transfer comments are required only after the row result works.
+
+Do not finish the historical Lesson 8 summary, add grouping, use `idxmax`,
+filter error thresholds, add extra validation or SQL, or create a numbered
+lesson today.
+
+## Wednesday independent practice — November 18
+
+No checkpoint program, partial code, output, traceback, or diabetes-project
+implementation appeared after Monday. Continue this checkpoint only. Do not
+start a numbered lesson, historical Lesson 8 repair, SQL task, or separate
+diabetes-project artifact.
+
+Use 60–90 minutes for an independent debugging trace. Work in one file,
+`september_checkpoint_model_report.py`, and save after every checkpoint.
+
+Before coding, write a four-line plan in your own words: input, required
+output, first failure you will inspect, and why the complete row—not a detached
+number—is the useful result. Then complete these checkpoints in order:
+
+1. Load `september-checkpoint-model-results.csv`. Print the returned object's
+   type, shape, and ordered column labels. Predict the results before running;
+   verify shape `(12, 5)`.
+2. Build the condition `RunID == "r06"` without applying it yet. Predict and
+   then print the condition's type, shape, number of `True` values, and matching
+   index label. There should be exactly one match.
+3. Apply that one condition to the whole DataFrame. Print the complete selected
+   row and verify `Actual = 94` and `Predicted = 84`.
+4. Only if checkpoint 3 is correct, add one vectorized `AbsoluteError` column
+   and print the complete `r06` row again. Verify `AbsoluteError = 10`.
+
+Run after each checkpoint. At the first traceback or unexpected value, stop
+adding code. Read the final traceback line, identify the operation that failed,
+and save the script plus the complete failure. Do not erase the failing attempt
+before review. The minimum valid evidence is checkpoint 1 plus its output, or
+the first complete traceback.
+
+Retrieval review, answered after the last run:
+
+- Why must the Boolean condition contain one value for every input row?
+- Why does applying that condition once to the whole DataFrame preserve the
+  model, split, actual value, and prediction as one observation?
+- What SQL clause expresses the same row predicate?
+
+For `n` rows, building and applying the Boolean mask each take `O(n)` time; the
+mask uses `O(n)` auxiliary space. In ML evaluation, keeping the complete row
+prevents a prediction error from becoming detached from its model and data
+split. This practice transfers to a regression evaluation table without
+inventing the absent diabetes-project schema.
+
+If syntax is the blocker, read the pandas
+[`DataFrame.loc` documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html)
+only far enough to answer: what does a Boolean array select on the row axis?
+Ask for one conceptual hint before requesting pseudocode or a scaffold.
+
+Acceptance criteria:
+
+- one saved script is the only active coding artifact;
+- predictions are written before the corresponding inspection output;
+- each checkpoint is run and saved before the next is added;
+- the condition is applied to the whole table, not independently to columns;
+- the submission contains the last correct output or first complete failure;
+- derived error is optional until complete-row selection works.
+
+## Monday focused support — November 16
+
+No checkpoint program, partial code, output, traceback, or diabetes-project
+implementation appeared after Friday. Keep this checkpoint as the only active
+artifact. Its row-selection pattern is targeted preparation for inspecting an
+individual regression prediction; do not invent a schema for the confirmed
+diabetes project while its files are absent.
+
+Use 60–90 minutes on one concept: **a Boolean condition applied to the whole
+DataFrame preserves the complete observation**.
+
+1. Before coding, write the expected source values for `r06`: `Actual = 94`
+   and `Predicted = 84`.
+2. Create and save `september_checkpoint_model_report.py` immediately.
+3. Load `september-checkpoint-model-results.csv` with pandas. Print the shape
+   and ordered column labels, then run and save. Confirm `(12, 5)`.
+4. Create one Boolean condition for `RunID == "r06"`, apply it to the whole
+   DataFrame, and print the complete selected row. Run and save. Confirm the
+   source values from step 1.
+5. Only after the source row works, create one vectorized `AbsoluteError`
+   column from `Actual` and `Predicted`, then print the complete `r06` row
+   again and confirm the error is `10`.
+
+If a run fails or a value differs, stop adding features and preserve the saved
+partial script plus the first complete traceback or incorrect output. That is
+valid review evidence.
+
+Retrieval review, answered after the run:
+
+- Before inspecting it, predict whether the filtered result is a Series or a
+  DataFrame and what its shape will be. Then check `type(...)` and `.shape`.
+- Why does applying the same row mask to the whole DataFrame keep the model,
+  split, target, and prediction aligned?
+- What could go wrong if each column were filtered or reordered separately?
+
+Acceptance criteria:
+
+- one saved script is the only coding artifact;
+- it reads the supplied CSV rather than copying its rows;
+- one Boolean condition selects the whole `r06` observation;
+- the evidence is correct one-row output or the first complete failure;
+- `AbsoluteError` is optional until the source-row selection works.
+
+For `n` rows, evaluating the condition is `O(n)` time and the Boolean mask uses
+`O(n)` auxiliary space. The operation resembles SQL `WHERE RunID = 'r06'`. In
+ML evaluation, preserving all fields prevents an error from becoming detached
+from the model run and split that produced it. If the selection syntax is
+unclear, read the pandas
+[`DataFrame.loc` documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html)
+and answer: which axis does a Boolean array select by default?
+
+Do not repair historical Lesson 8, add grouping, use `idxmax`, filter error
+thresholds, add schema rejection or SQL, or create a numbered lesson today.
+
+## Friday project support — November 13
+
+No checkpoint program, partial code, output, or traceback appeared after
+Wednesday. The confirmed ongoing ML project is diabetes linear regression, but
+no local implementation or project data contract is available to inspect. Do
+not invent one. Continue this checkpoint as the only active artifact: its
+evaluation-table workflow is targeted preparation for inspecting regression
+predictions later.
+
+Use 90–120 minutes, stopping when the required one-row result works:
+
+1. Create and save `september_checkpoint_model_report.py` immediately.
+2. Load `september-checkpoint-model-results.csv` with pandas. Print the loaded
+   object's type, shape, and ordered column labels. Run and save; confirm shape
+   `(12, 5)`.
+3. Filter the whole DataFrame for `RunID == "r06"`. Print the complete source
+   row and confirm `Actual = 94` and `Predicted = 84`. Run and save.
+4. Only after step 3 works, assign one vectorized `AbsoluteError` column using
+   `abs(Actual - Predicted)`. Print the complete `r06` row again and confirm the
+   error is `10`.
+5. If the result works, write two sentences below the output explaining how
+   loading, deriving an error column, and preserving a complete selected row
+   would help investigate one prediction in a regression evaluation table.
+   Keep the explanation generic; do not claim a diabetes-project schema that
+   is not present locally.
+
+If any run fails or a value differs, stop adding code and preserve the saved
+partial program plus the first complete traceback or incorrect output. That is
+a valid Friday submission and creates evidence for targeted review.
+
+Acceptance criteria:
+
+- one saved script is the only coding artifact;
+- it reads the supplied CSV rather than recreating its rows;
+- the Boolean condition is applied to the whole DataFrame, preserving `r06`'s
+  model, split, actual value, and prediction together;
+- the submission includes correct one-row output or the first complete failure;
+- the short transfer explanation is required only if the one-row result works.
+
+For `n` rows, loading and Boolean selection are each `O(n)` time, and the mask
+uses `O(n)` auxiliary space. In SQL terms, the selection resembles `WHERE
+RunID = 'r06'`. In ML evaluation, preserving the full record prevents an error
+from becoming detached from the model run and data split that produced it.
+
+Do not repair historical Lesson 8, add grouping, use `idxmax`, filter error
+thresholds, add schema rejection or SQL, or start a numbered lesson today.
+
+## Wednesday independent/debugging milestone — November 11
+
+The November 10 commit contains real CSV-validation work in the historical
+Lesson 8 file, but it does not contain this checkpoint's program or output.
+Preserve that work and leave it alone today; repairing it would create a
+parallel assignment. The current checkpoint remains the only active work.
+
+Use 60–90 minutes and create only `september_checkpoint_model_report.py`:
+
+1. Before coding, write the expected source values for `r06`: `Actual = 94`
+   and `Predicted = 84`.
+2. Load `september-checkpoint-model-results.csv` with pandas. Print the loaded
+   object's type, shape, and ordered column labels. Run and save. Confirm the
+   shape is `(12, 5)`.
+3. Apply `RunID == "r06"` to the whole DataFrame. Print the complete source row
+   with `RunID`, `Model`, `Split`, `Actual`, and `Predicted`. Run and save.
+4. Only if step 3 works, assign one vectorized `AbsoluteError` column using
+   `abs(Actual - Predicted)`. Print the complete `r06` row again and confirm
+   the error is `10`.
+
+If any run fails or a value differs, stop adding code and preserve the saved
+partial program plus the first complete traceback or incorrect output. That is
+a successful debugging submission because it creates reviewable evidence.
+
+Acceptance criteria:
+
+- one new saved script is the only active artifact;
+- it reads the supplied CSV instead of copying its rows;
+- the Boolean condition is applied to the DataFrame, so all printed fields
+  remain attached to `r06`;
+- evidence is either the correct one-row output or the first complete failure.
+
+Retrieval review:
+
+1. In the recently edited Lesson 8 file, why can statements indented after
+   `return student_lst` never execute?
+2. Why does filtering the entire DataFrame preserve `r06`'s identity, while
+   filtering separate arrays can risk misalignment?
+
+For `n` rows, loading and the Boolean scan are each `O(n)` time. The mask uses
+`O(n)` auxiliary space. In database terms, the mask is analogous to
+`WHERE RunID = 'r06'`; in AI evaluation, keeping the complete row prevents an
+error from becoming detached from its model and split. Read only the pandas
+[`read_csv` API page](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
+if the loading call or returned object is unclear.
+
+Do not edit the historical Lesson 8 file, print all 12 error rows, add schema
+rejection, grouping, `idxmax`, threshold filtering, SQL, or a new lesson in
+this session.
+
 ## Monday focused support — November 9
 
 No checkpoint program, partial code, output, or traceback was available after

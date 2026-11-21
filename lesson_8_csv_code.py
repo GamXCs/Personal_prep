@@ -79,68 +79,63 @@ def load_students(csv_path):
             raise ValueError("CSV contains no data")
     return student_lst
             
-                    
-        
-
-    # convert hours, attendance, and actual score to numeric values
-    # get prediction value with formula: 30 + 6 * hours + 0.25 * attendance
-    # calculate mean error and mse (mean squared error)
-    for row in reader:
-        name = row[0]
-        hours = float(row[1])
-        attendance = float(row[2])
-        actual_score = float(row[3])
-        prediction_value = 30 + 6 * hours + 0.25 * attendance
-        error = actual_score - prediction_value
-        squared_error = error**2
-       
-
-
-        student = {"name" : name,
-                   "hours": hours,
-                   "attendance": attendance,
-                   "actual_score" : actual_score,
-                   "prediction_value" : prediction_value,
-                   "error" : error,
-                   "squared_error" : squared_error}
-        
-        # add student info the empty list
-        student_lst.append(student)
-
-    # calc mean and mean squared error
-    n = len(student_lst)
-    total_error = 0
-    total_squared_error = 0
-
-    # sentinel for counting abs val prediction errors
-    predict_errors_five_and_under = 0
-
-    # identify student with largest squared error
-    worst_student = student_lst[0]
-
+def evaluate_data(student_lst):
+    
+    # list to store completed students
+    evaluated_students = []
 
     for student in student_lst:
-        total_error += student["error"]
-        total_squared_error += student["squared_error"]
+        hours = student['hours']
+        attendance = student['attendance']
+        evaluated_student = student.copy() # copy student dict
+        prediction = (30 + 6 * hours + 0.25 * attendance)
+        evaluated_student["prediction"] = prediction
+        residual = student['actual_score'] - prediction
+        squared_error = residual**2
+        evaluated_student['residual'] = residual
+        evaluated_student['squared_error'] = squared_error
+        evaluated_students.append(evaluated_student)
 
-        # how many predictions have an absolute error of at most 5
-        if abs(student["error"]) <= 5:
-            predict_errors_five_and_under += 1
+    return evaluated_students
 
-        # identify student with largest squared error
-        if student["squared_error"] > worst_student["squared_error"]:
+def student_math_figures(evaluated_students):
+    """Report count, MSE, mean residual, within-five count, and the name of the
+   largest-squared-error record."""   
+    
+    total_residual = 0
+    total_squared_error = 0
+    within_five_count = 0
+
+    if len(evaluated_students) == 0:
+        raise ValueError("There are no students listed")
+    
+    worst_student = evaluated_students[0]
+
+    for student in evaluated_students:
+        total_residual += student['residual']
+        total_squared_error += student['squared_error']
+        if abs(student['residual']) <= 5:
+            within_five_count += 1
+        if student['squared_error'] > worst_student['squared_error']:
             worst_student = student
-    worst_student_name = worst_student["name"]
-    worst_student_value = worst_student["squared_error"]
+    
+    # calculate count, mean_residual, worst students name, and mse
+    count = len(evaluated_students)
+    mean_residual = total_residual / count
+    mse = total_squared_error / count
+    worst_stu_name = worst_student['name']
 
-    mean_error = total_error / n
-    mse = total_squared_error / n    
+    results = {"count": count,
+               "mse": mse,
+               "mean_residual": mean_residual,
+               "within_five_count": within_five_count,
+               "worst_student": worst_stu_name}
 
-print(f"Highest squared error:\n{worst_student_name}: {worst_student_value}")
-print(f"Number of predictions that have an absolute error of at most 5: {predict_errors_five_and_under}")      
-print(f"Summary:\nMean Error: {mean_error}\nMean Squared Error: {mse} ")
-print((student_lst[0]))
+    return results
+
+   
 
 
 if __name__ == "__main__":
     csv_path = "lesson-08-student-data.csv"   
+    student_lst = load_students(csv_path)

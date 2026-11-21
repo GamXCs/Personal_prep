@@ -1,6 +1,30 @@
 # AI/Data Science Grad School Prep Progress Log
 
-Last updated: 2026-11-09
+## Learning direction confirmed November 12, 2026
+
+The student confirms the current ML project is diabetes linear regression,
+within the existing ten-project ML progression. Preserve that progression and
+its order; do not replace it with a new project sequence. Retain the MLOps goals
+and aim for internship readiness around Fall 2027, adjusting pace from evidence
+rather than treating the target date as proof of mastery.
+
+The local files reviewed on this date do not contain the ten-project list or
+diabetes project implementation/status. Keep those details unspecified until
+the existing plan and work are available; do not invent project names, completed
+milestones, or mastery. The local pandas checkpoint and prior lesson records
+remain historical evidence, not a reason to reset or displace the student's
+confirmed current diabetes project. Reconcile any unfinished foundation work
+as targeted support for that project rather than opening a competing backlog.
+
+Use the six-phase approach in `advisor-instructions.md`: tool discovery;
+repeated varied exercises; plain-English decomposition; independent tool
+selection and coding; project application; and spaced review. Reduce hints
+progressively, teach one unfamiliar layer at a time, and assess fresh attempts
+rather than copied solutions. Record the plan, tool rationale, code/output,
+help needed, and next review target alongside completion evidence.
+
+
+Last updated: 2026-11-21
 
 ## Current module
 
@@ -20,10 +44,19 @@ Last updated: 2026-11-09
 - Routine automation runs occur only Monday, Wednesday, and Friday. There are
   no overlapping project automations as of the September 7 reconciliation.
 
-## Canonical lesson state
+## Recorded local lesson state — through November 20, 2026
 
-- **Most recently completed student lesson: Lesson 12 — From NumPy Matrices to
-  pandas DataFrames.**
+The November 12 student-confirmed direction above supersedes active-assignment
+labels below. No completion or mastery is inferred from this reconciliation.
+
+- **Most recently completed student lesson: Lesson 13 — Schema-Driven CSV
+  Parsing and Residual Bias.** The student explicitly requested advancement on
+  November 21 after the core implementation was reviewed and run successfully.
+  `lesson_8_csv_code.py` now loads and validates header-named records, dispatches
+  numeric conversion through a parser-function dictionary, preserves source
+  records while adding prediction/residual/squared-error fields, and returns
+  the expected aggregate results: count `8`, MSE `4.234375`, mean residual
+  `-1.75`, within-five count `8`, and worst student `Ben`.
 - Lesson 11's valid NumPy pipeline is complete by student-requested advancement
   on September 13. Its optional reflection and extra error-context write-up are
   recommended documentation rather than advancement blockers.
@@ -41,9 +74,11 @@ Last updated: 2026-11-09
   decomposition, a saved malformed-input demonstration, and the written
   reflection. Treat these as optional cleanup rather than Lesson 12
   advancement blockers.
-- **Active work: September 2026 independent checkpoint — Model Evaluation
-  Table.** This is an unnumbered checkpoint, not Lesson 13. Review its evidence
-  before starting the October cycle or introducing a new major concept.
+- The September 2026 independent checkpoint remains historical unfinished work,
+  but the student explicitly chose advancement after completing the overlapping
+  core-Python evaluation pipeline. Do not reopen it as a parallel assignment.
+  Reuse any still-relevant pandas/SQL skills inside the current diabetes
+  regression project rather than blocking the next lesson on the old artifact.
 - Optional Lesson 11 cleanup: `rows_abv_85` is computed correctly, but the
   returned `"qualifying score rows"` field stores filtered student means rather
   than those 2-D rows; conversion errors also omit the rejected score text.
@@ -68,6 +103,154 @@ Completion evidence:
   short reflection comparing the three representations.
 
 ## Current status
+
+- November 21 student-requested Lesson 13 completion: reviewed and executed the
+  core loader, evaluator, and one-pass summary in `lesson_8_csv_code.py`. The
+  verified summary matches every numeric oracle: count `8`, MSE `4.234375`,
+  mean residual `-1.75`, within-five count `8`, and worst student `Ben`.
+  Decimal parsing, exact schema checking, row validation, finite/range checks,
+  copy-before-transform behavior, complete-record alignment, and the linear
+  maximum scan are present. At the student's explicit request, the separate
+  presentation function, saved malformed run, and reflection are accepted as
+  deferred documentation/presentation work rather than advancement blockers.
+  Mark Lesson 13 complete. Do not reopen the September checkpoint as a competing
+  backlog; choose the next focused lesson from fresh evidence and connect it to
+  the confirmed diabetes regression project.
+
+- November 20 Friday checkpoint/project review: Thursday edits to
+  `lesson_8_csv_code.py` are genuine student work. The file now has a runnable
+  CSV loader, an `evaluate_data` transformation that copies each record before
+  adding prediction fields, and the beginning of a one-pass aggregate scan.
+  Preserve that work, but do not make its unfinished `student_math_figures`
+  function a parallel assignment: the module currently loads data and exits
+  without presenting a report. No `september_checkpoint_model_report.py`,
+  checkpoint output, traceback, reflection, or local diabetes-project
+  implementation is present. The completed Lesson 12 pandas report still
+  compiles and runs with the expected grouped summary. The full test baseline
+  remains 5 passes and 7 failures, all from the retired Lesson 8 starter and
+  not advancement gates. The unnumbered September checkpoint remains the sole
+  active artifact; Lesson 13, SQL, and a new monthly cycle remain closed.
+  Today's 90–120 minute Friday application transfers the student's newly used
+  load→transform→inspect pattern into pandas: create and save only
+  `september_checkpoint_model_report.py`; load the supplied checkpoint CSV;
+  print type, `(12, 5)` shape, and ordered labels; add vectorized
+  `AbsoluteError`; then select and print the complete `r06` row with
+  `Actual = 94`, `Predicted = 84`, and `AbsoluteError = 10`. Run and save after
+  each boundary. A partial script plus the last correct output or first complete
+  failure is sufficient review evidence. Only after the row works, add three
+  short comments mapping the operations to the diabetes regression project in
+  generic terms: prediction table input, per-row error derivation, and one
+  observation retained for failure analysis. Do not invent the absent project
+  schema. The retrieval check asks why copying dictionaries in the historical
+  core-Python transformation and assigning a new pandas column both protect
+  source observations, and why a whole-row filter preserves model/split
+  identity. Loading, vectorized derivation, and selection are each `O(n)` time;
+  the error column and Boolean mask each require `O(n)` additional storage.
+  Grouping, `idxmax`, threshold filtering, extra validation, SQL, and finishing
+  the historical Lesson 8 report remain deferred.
+
+- November 18 Wednesday checkpoint practice review: no new commit, checkpoint
+  script, partial output, traceback, reflection, or local diabetes-project
+  implementation appeared after Monday. The completed Lesson 12 pandas report
+  still compiles and runs with the expected grouped summary. The full test run
+  remains at 5 passes and 7 failures, all from the retired unfinished Lesson 8
+  starter and therefore not advancement gates. The unnumbered September
+  checkpoint remains the sole active artifact; Lesson 13, SQL, and a new
+  monthly cycle remain closed. Today's 60–90 minute independent practice is a
+  three-checkpoint debugging trace in one saved
+  `september_checkpoint_model_report.py`: (1) load the supplied CSV and print
+  type, shape, and ordered labels; (2) create the `RunID == "r06"` Boolean mask
+  and print its type, shape, true-count, and matching index; (3) apply that mask
+  to the whole DataFrame and print the complete row. Predict each result before
+  running and save after every checkpoint. The minimum evidence is the script
+  through checkpoint 1 plus its output, or the first complete traceback; stop
+  at the first mismatch instead of adding features. Only if the complete row
+  correctly contains `Actual = 94` and `Predicted = 84` may the student add a
+  vectorized `AbsoluteError` column and confirm `10`. Retrieval review asks why
+  the mask has one Boolean per input row, why applying it once preserves row
+  identity, and how the same predicate corresponds to SQL `WHERE`. For `n`
+  rows, building and applying the mask are `O(n)` time and the mask uses
+  `O(n)` auxiliary space. This is Wednesday debugging and retrieval inside the
+  existing checkpoint, not a new lesson or parallel backlog.
+
+- November 16 Monday checkpoint support review: no new commit, checkpoint
+  script, partial output, traceback, reflection, or local diabetes-project
+  implementation appeared after Friday. The completed Lesson 12 pandas report
+  still runs and produces the expected grouped summary. The full test run is
+  unchanged at 5 passes and 7 failures; all seven failures come from the
+  explicitly retired unfinished Lesson 8 starter and are not advancement
+  gates. The unnumbered September checkpoint therefore remains the sole active
+  artifact; Lesson 13, SQL, and a new monthly cycle remain closed. Today's
+  focused 60–90 minute concept is **Boolean selection preserves a complete
+  observation for error analysis**. In one saved
+  `september_checkpoint_model_report.py`, load the supplied CSV, print its
+  shape and ordered labels, select the complete row where `RunID == "r06"`,
+  and print that row. Confirm `Actual = 94` and `Predicted = 84`. Only after
+  this works, create vectorized `AbsoluteError` and confirm `10`. Run and save
+  after the load and after the selection. The minimum evidence is the partial
+  program plus correct one-row output or the first complete failure. Retrieval
+  review asks the student to predict and then inspect the selection's type and
+  shape and explain why applying one mask to the whole DataFrame preserves row
+  identity. For `n` rows, the Boolean scan is `O(n)` time and its mask is
+  `O(n)` space; it parallels SQL `WHERE RunID = 'r06'` and supports inspecting
+  one regression prediction without inventing the absent diabetes-project
+  schema. Grouping, `idxmax`, threshold filtering, schema rejection, SQL, and
+  historical Lesson 8 repair remain deferred.
+
+- November 13 Friday checkpoint/project review: no commit, checkpoint script,
+  partial implementation, saved output, traceback, or diabetes-project file
+  appeared after Wednesday's run. The November 12 direction confirms diabetes
+  linear regression as the ongoing ML project, but the repository still has no
+  implementation or status evidence for that project; do not invent its data
+  contract or open a second artifact. The unnumbered September checkpoint
+  remains the sole active work and serves as targeted evaluation-table support
+  for the confirmed project. Lesson 13, SQL, and a new monthly cycle remain
+  closed. Today's 90–120 minute Friday block has one required artifact:
+  `september_checkpoint_model_report.py`. First save a program that loads
+  `september-checkpoint-model-results.csv` and prints the DataFrame type, shape,
+  and ordered labels; run it and confirm `(12, 5)`. Then filter the whole table
+  for `RunID == "r06"` and print the complete source row, confirming `Actual =
+  94` and `Predicted = 84`. Only after that succeeds, add vectorized
+  `AbsoluteError` and confirm `r06 = 10`. Save and run after each step. A saved
+  partial script plus the first complete traceback or incorrect output is valid
+  review evidence. If the one-row result works, use the remaining time to write
+  two sentences explaining how this same load/derive/select pattern would help
+  inspect an individual prediction in a regression evaluation table; do not
+  claim or implement a diabetes-project schema. Grouping, `idxmax`, threshold
+  filtering, schema rejection, SQL, and historical Lesson 8 repair remain
+  deferred. Loading and Boolean selection are each `O(n)` time; the mask uses
+  `O(n)` auxiliary space. This is Friday application inside the existing
+  checkpoint, not a new lesson or parallel backlog.
+
+- November 11 Wednesday checkpoint practice review: commit `f879c96` from
+  November 10 is genuine new work, but it does not contain the active
+  `september_checkpoint_model_report.py`, checkpoint output, or checkpoint
+  traceback. The commit instead revises the historical Lesson 8 submission.
+  The new `parse_numeric_fields` and `load_students` code shows useful schema,
+  conversion, range, blank-name, extra-cell, and empty-data validation work.
+  However, `python3 lesson_8_csv_code.py` currently stops at the first module-
+  level report print with `NameError: name 'worst_student_name' is not
+  defined`: the older prediction/report block is indented after
+  `return student_lst` and cannot run, and the `__main__` block assigns a path
+  without calling the loader. Preserve this work; its repair is not a second
+  active assignment. The retired Lesson 8 starter tests also remain unrelated
+  to the canonical checkpoint and their seven failures are not advancement
+  gates. `lesson_12_pandas_exam_report.py` still compiles and runs, producing
+  the expected grouped pandas summary, so the smallest checkpoint transfer is
+  appropriately calibrated. The unnumbered September checkpoint remains the
+  sole active work; Lesson 13, SQL, and a new monthly cycle remain closed.
+  Today's 60–90 minute independent practice has one required artifact:
+  create `september_checkpoint_model_report.py`, load the supplied checkpoint
+  CSV, print its type, `(12, 5)` shape, and ordered labels, then select and
+  print the complete `r06` source row. Only after that works, assign vectorized
+  `AbsoluteError` and confirm `r06 = 10`. Run after each operation. Submit the
+  saved script plus working output, or stop at and preserve the first complete
+  traceback/incorrect output. Do not edit `lesson_8_csv_code.py`, add grouping,
+  use `idxmax`, filter thresholds, add SQL, or begin another lesson today.
+  Retrieval review: explain why code after a function's `return` is
+  unreachable, and why a Boolean mask applied to the whole DataFrame preserves
+  the identity and fields of `r06`. The load is `O(n)` time; the mask scan is
+  `O(n)` time and uses `O(n)` Boolean space.
 
 - November 9 Monday checkpoint support review: no checkpoint implementation,
   partial file, traceback, saved output, reflection, or new Git commit appeared
@@ -1370,7 +1553,8 @@ Completion evidence:
 
 ### Lesson 13 - Schema-Driven CSV Parsing and Residual Bias
 
-- Status: active core-Python reinforcement
+- Status: completed by reviewed core implementation and explicit
+  student-requested advancement on 2026-11-21
 - Date published: 2026-08-02
 - Artifact: [lesson-13-schema-driven-csv-and-residual-bias.md](</Users/gamlielibn/Documents/Grad School Prep/lesson-13-schema-driven-csv-and-residual-bias.md>)
 - Executable example: [lesson-13-schema-example.py](</Users/gamlielibn/Documents/Grad School Prep/lesson-13-schema-example.py>)
