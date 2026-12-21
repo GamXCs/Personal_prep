@@ -1,5 +1,9 @@
 # Grad School Prep
 
+**Current lesson (confirmed December 16, 2026):**
+[Lesson 14 — Designing Pipeline State Before Writing the Loop](lesson-14-pipeline-state-and-invariants.md).
+Earlier Lesson 20 schedule entries are historical.
+
 ## Learning direction confirmed November 12, 2026
 
 The student confirms the current ML project is diabetes linear regression,
@@ -119,8 +123,97 @@ aggregation, and SQL-style data reasoning.
 - [lesson-18-boundary-example.py](lesson-18-boundary-example.py): executable structured-analysis example
 - [lesson-19-matrix-axes-and-feature-scaling.md](lesson-19-matrix-axes-and-feature-scaling.md): active lesson on 2-D axes and feature-wise scaling
 - [lesson-19-axis-contract-example.py](lesson-19-axis-contract-example.py): executable axis and matrix-contract example
+- [lesson-20-vectorized-residual-diagnostics.md](lesson-20-vectorized-residual-diagnostics.md): archived lesson material on pandas vectorized residual diagnostics
+- [lesson-20-vectorized-example.py](lesson-20-vectorized-example.py): executable index-alignment example
 
 ## Current Status
+
+As of Friday, December 11, 2026:
+
+- Lesson 20 remains the sole active assignment because no student residual
+  report or saved failure appeared after Wednesday. Today's 90–120 minute
+  project application is one observable schema boundary in the existing
+  script: load the supplied CSV, require exactly its four source labels, print
+  the ordered labels and `(8, 4)`, and exercise one temporary missing-label
+  diagnostic without editing the fixture. Submit the nonempty saved script plus
+  exact output or the first complete traceback, time spent, and help used.
+  Numeric conversion, prediction, residuals, summaries, SQL, fitting, and a
+  new artifact remain deferred pending review.
+
+As of Wednesday, December 9, 2026:
+
+- Lesson 20 remains the sole active assignment because no saved implementation
+  or failure appeared after Monday. Today's 60–90 minute independent debugging
+  block keeps the schema-validation boundary: predict the source labels and
+  shape, load the supplied CSV, distinguish missing from unexpected labels,
+  print the valid labels and `(8, 4)`, and preserve exact output or the first
+  traceback. One temporary missing-label check is the only extension; numeric
+  conversion, predictions, residuals, SQL, fitting, and a new lesson remain
+  deferred.
+
+As of Monday, December 7, 2026:
+
+- Lesson 20 remains the sole active assignment because no saved implementation
+  or failure appeared after Friday. Today's 60–90 minute concept is fail-fast
+  schema validation: create the existing script, load the supplied CSV, require
+  exactly its four source labels, and print ordered labels plus shape. Submit
+  the saved script and exact output or first complete traceback. Only an
+  empty-table check is optional after success; conversion, predictions,
+  residuals, SQL, fitting, and a new lesson remain deferred.
+
+As of Friday, December 4, 2026:
+
+- Lesson 20 remains the sole active assignment because no saved script or
+  runnable failure appeared after Wednesday. Today's 90–120 minute project
+  slice is to create the existing script, validate the supplied four-column
+  CSV into a trustworthy pandas table, and print shape, labels, index, and
+  dtypes. Submit the saved script plus exact output or the first complete
+  traceback. An unassigned prediction Series is conditional on that boundary
+  passing; residuals, summaries, SQL, fitting, and a new lesson remain deferred.
+
+As of Wednesday, December 2, 2026:
+
+- Lesson 20 remains the sole active assignment because no student residual
+  report or saved failure appeared after Monday. Today's 60–90 minute
+  independent debugging checkpoint is to create the existing script, validate
+  and convert the supplied four-column table, and print its shape, labels,
+  index, and dtypes. Submit that saved script plus correct output or the first
+  complete traceback. Prediction is conditional on the loader passing;
+  residuals, summaries, SQL, model fitting, and a new lesson remain deferred.
+
+As of Monday, November 30, 2026:
+
+- Lesson 20 remains the sole active assignment because no script or saved
+  failure appeared after Friday. Today's narrower 60–90 minute milestone is to
+  create the existing residual-report script, load and validate the supplied
+  CSV, and print its shape, ordered labels, and index. A saved loader plus that
+  output—or the first complete traceback—is sufficient evidence. Prediction is
+  optional after the input contract works; residuals, summaries, SQL, model
+  fitting, and a new lesson remain deferred.
+
+As of Friday, November 27, 2026:
+
+- No Lesson 20 submission or local diabetes-project implementation appeared
+  after Wednesday, so Lesson 20 remains the sole active assignment. Friday's
+  90–120 minute application block continues the same pandas residual-report
+  script through one runnable vertical slice: load and inspect the supplied
+  table, add the three aligned vectorized columns, print complete rows, and
+  conditionally return the verified summary and complete worst-error row.
+  Generic transfer notes connect this evaluation table to the confirmed
+  diabetes project without inventing its absent schema. Submit the saved script
+  plus correct output or the first complete failure; do not begin SQL, model
+  fitting, or another artifact yet.
+
+As of Monday, November 23, 2026:
+
+- Lesson 20 is the canonical first lesson after completed Lesson 13. Its file
+  number preserves historical reinforcement/companion files 14–19; it does not
+  imply those were later completed lessons. The 60–90 minute task translates
+  the verified scalar prediction/residual workflow into pandas vectorized
+  columns while preserving complete row identity. The four-week objective ends
+  with an independent checkpoint in the week of December 14. The diabetes
+  regression project remains the transfer target, but no absent schema is
+  invented.
 
 As of Saturday, November 21, 2026:
 

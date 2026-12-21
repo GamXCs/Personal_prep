@@ -6,9 +6,8 @@
 
 ## Why this lesson now
 
-Lesson 9 is still the active assignment, but no implementation artifact is
-present yet. This lesson does not add a second project. It gives you a more
-precise way to design the same `lesson_09_score_pipeline.py`: define the state
+Lesson 14 builds on the [Lesson 9 assignment](lesson-09-single-pass-csv-pipelines.md).
+Use your existing [score pipeline](lesson_09_score_pipeline.py) and define the state
 that each valid row updates, then keep loading, summarizing, and presentation
 separate. The goal is to unblock implementation without supplying signatures,
 tests, or the solution.
@@ -63,30 +62,70 @@ in one loop.” State only that your implementation actually needs.
 
 ## Mathematics: accumulator invariant
 
-For valid scores \(x_1,\dots,x_k\), define state
+Let $x_1, x_2, \ldots, x_k$ mean the first $k$ valid scores.
 
-\[
-C_k=k, \qquad S_k=\sum_{i=1}^{k}x_i.
-\]
+After processing those scores, store this state:
 
-After reading \(x_{k+1}\), update
+$$
+\begin{aligned}
+C_k &= k \\
+S_k &= \sum_{i=1}^{k} x_i
+\end{aligned}
+$$
 
-\[
-C_{k+1}=C_k+1, \qquad S_{k+1}=S_k+x_{k+1}.
-\]
+Plain-language version:
 
-Worked check for `87, 92, 75`: start at `(0, 0)`, then obtain `(1, 87)`,
-`(2, 179)`, and `(3, 254)`. Thus the final mean is
-\(S_3/C_3=254/3\approx84.67\).
+```text
+count = number of valid scores processed so far
+total = score_1 + score_2 + ... + score_k
+```
 
-The invariant says that after processing exactly \(k\) valid rows, `count`
-equals \(k\) and `total` equals their sum. Initialization, preservation by the
-two updates, and termination together justify the result.
+When the next score, $x_{k+1}$, arrives, update both values:
+
+$$
+\begin{aligned}
+C_{k+1} &= C_k + 1 \\
+S_{k+1} &= S_k + x_{k+1}
+\end{aligned}
+$$
+
+Equivalent Python-shaped version:
+
+```text
+count = count + 1
+total = total + next_score
+```
+
+### Worked example: `87, 92, 75`
+
+| Scores processed | `count` | `total` |
+|---|---:|---:|
+| none | 0 | 0 |
+| 87 | 1 | 87 |
+| 87, 92 | 2 | 179 |
+| 87, 92, 75 | 3 | 254 |
+
+The final mean is:
+
+$$
+\text{mean} = \frac{S_3}{C_3} = \frac{254}{3} \approx 84.67
+$$
+
+```text
+mean = total / count = 254 / 3 = 84.67
+```
+
+The **invariant** is the promise that remains true after every valid row:
+
+> `count` equals the number of processed scores, and `total` equals their sum.
+
+It is true before the loop (`0` scores, total `0`), each update keeps it true,
+and therefore it is still true when the loop ends.
 
 ## Machine-learning connection
 
-A data loader establishes the contract for the matrix of features \(X\) and
-target vector \(y\). If one row is silently skipped from only one structure,
+A data loader establishes the contract for the matrix of features $X$ and
+target vector $y$. If one row is silently skipped from only one structure,
 the model can train on mismatched examples. If an out-of-range score is
 accepted, reported loss or baseline statistics may describe invalid data.
 Validation is therefore part of model correctness, not cosmetic cleanup.
@@ -97,15 +136,15 @@ or worse.
 
 ## Algorithms and data structures: state-size tradeoff
 
-A streaming count/sum/maximum scan visits each of \(n\) rows once:
+A streaming count/sum/maximum scan visits each of $n$ rows once:
 
-- time: \(O(n)\);
-- auxiliary space: \(O(1)\) for those summaries;
+- time: $O(n)$;
+- auxiliary space: $O(1)$ for those summaries;
 - correctness: the accumulator and maximum invariants hold after every row.
 
-The above-mean name list requires knowledge of the final mean. Storing \(n\)
-validated records uses \(O(n)\) space and allows an \(O(n)\) in-memory second
-scan, for total \(O(n)\) time. Reopening the file is unnecessary. This is a
+The above-mean name list requires knowledge of the final mean. Storing $n$
+validated records uses $O(n)$ space and allows an $O(n)$ in-memory second
+scan, for total $O(n)$ time. Reopening the file is unnecessary. This is a
 reasonable tradeoff when the output depends on a statistic learned only at the
 end.
 
@@ -125,9 +164,9 @@ Guiding questions:
 
 ## Integrated coding exercise: complete Lesson 9
 
-Create the already-required `lesson_09_score_pipeline.py` from the full Lesson
-9 behavioral specification. Do not create a separate Lesson 14 program and do
-not modify the completed Lesson 8 artifact.
+Review your existing `lesson_09_score_pipeline.py` against the
+[Lesson 9 behavioral specification](lesson-09-single-pass-csv-pipelines.md)
+and use it for the Lesson 14 exercise.
 
 Before coding, write down:
 
@@ -170,10 +209,10 @@ On the supplied file, the output includes: count `7`, mean `84.29`, highest
 
 ## Quiz answers
 
-1. After \(k\) valid rows, `count == k` and `total` is their sum.
+1. After $k$ valid rows, `count == k` and `total` is their sum.
 2. The final mean is unknown until all scores have contributed.
 3. No. The CSV can be read once and the stored records traversed afterward.
-4. \(O(n)\) time and \(O(n)\) auxiliary space.
+4. $O(n)$ time and $O(n)$ auxiliary space.
 5. A feature row can be paired with the wrong target, invalidating training or
    evaluation.
 
@@ -186,6 +225,75 @@ On the supplied file, the output includes: count `7`, mean `84.29`, highest
 - 60–68: run one valid and one malformed-input case.
 - 68–75: reading and quiz.
 - 75–80: save the reflection and terminal evidence.
+
+## Wednesday independent debugging — December 16
+
+The existing `lesson_09_score_pipeline.py` already separates loading,
+reporting, and presentation and computes the expected report for the seven
+valid records. Do not rewrite those functions or start another lesson. Today,
+work only on the first incomplete contract: a rejected score must explain
+which data row failed and why.
+
+Use this 60–90 minute sequence:
+
+1. Before editing, run the program with the committed `scores.csv`. Record the
+   first complete traceback and identify the raw value and CSV data-row number
+   that caused it. Remember that the header is not data row 1.
+2. In `load_scores`, make a non-integer `Score` raise a clear `ValueError` that
+   includes the data-row number and rejected text. Preserve the original
+   exception as the cause rather than silently skipping the row.
+3. At the same row-validation boundary, reject integer scores outside
+   `0..100`, again including row context. Do not change `scores.csv` to make the
+   program pass.
+4. Run the malformed path again and save its complete error output. Then run
+   the same loader/report/formatter with the existing `scores_valid.csv` and
+   save the valid report. It should show count `7`, mean `84.29`, Emma `(98)`,
+   the four above-mean names, and band counts `2, 3, 1, 1`.
+5. Independently create one temporary out-of-range CSV outside the project
+   fixtures, run the loader against it, and save the error. Do not add another
+   permanent assignment file.
+
+Retrieval check: explain why conversion and range validation belong in the
+loader, why the rejected row must not update `count` or `total`, and why this
+preserves the accumulator invariant. Reading and validating $n$ rows is
+$O(n)$ time; the retained records use $O(n)$ space.
+
+Submit the edited script, the invalid-score output, the valid report, the
+out-of-range output, time spent, and help used. Stop after these checks; blank
+names and missing headers can be reviewed next from actual evidence.
+
+## Friday project application — December 18
+
+No new implementation evidence appeared after Wednesday, so the same
+validation boundary remains the only active milestone. Do not add pandas, SQL,
+another script, or another numbered lesson. Treat `load_scores` as the
+ingestion boundary of a small ML pipeline: downstream statistics are only
+trustworthy if every accepted record satisfies the input contract.
+
+Use one 90–120 minute block:
+
+1. Run the unchanged program with `scores.csv` and preserve the complete first
+   traceback. In one sentence, identify the rejected text and its CSV data-row
+   number.
+2. Add row-aware handling for a non-integer score. The `ValueError` must name
+   the data row and rejected value, and the original conversion error must be
+   preserved as its cause.
+3. At the same loader boundary, reject scores below `0` or above `100` with a
+   row-aware `ValueError`.
+4. Rerun `scores.csv`, then run `scores_valid.csv` through `load_scores`,
+   `report`, and `format_output`. Preserve both outputs. The valid report must
+   still show count `7`, mean `84.29`, Emma `(98)`, the four above-mean names,
+   and band counts `2, 3, 1, 1`.
+5. Create a temporary out-of-range input outside the repository fixtures and
+   preserve its complete error output. Then explain why the invalid record
+   cannot update report state and how the same rule protects feature/target
+   quality in the future diabetes regression pipeline.
+
+This loader remains $O(n)$ time for $n$ rows, and retaining the validated
+records remains $O(n)$ space. Submit the edited script, three captured runs,
+the short invariant/ML explanation, time spent, and help used. If blocked,
+stop after the first complete failure and submit that evidence; do not widen
+the assignment. Blank-name and header diagnostics remain later review items.
 
 ## Submission checklist
 

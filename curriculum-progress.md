@@ -24,7 +24,16 @@ rather than copied solutions. Record the plan, tool rationale, code/output,
 help needed, and next review target alongside completion evidence.
 
 
-Last updated: 2026-11-21
+Last updated: 2026-12-18
+
+## Active lesson
+
+**Lesson 14 — Designing Pipeline State Before Writing the Loop.** The student
+confirmed this position on December 16, 2026. This supersedes the earlier Lesson
+20 assignment and checkpoint entries, which are retained as historical records.
+Use `lesson-14-pipeline-state-and-invariants.md` and inspect the existing
+`lesson_09_score_pipeline.py` against its acceptance criteria before assigning
+follow-up work or recording completion.
 
 ## Current module
 
@@ -102,7 +111,254 @@ Completion evidence:
 - complete an independent fourth-week mini-project with a fresh dataset and a
   short reflection comparing the three representations.
 
+## Current monthly objective — November 23 to December 18, 2026
+
+Build a reliable regression-evaluation table in pandas, connect its operations
+to SQL, and transfer the workflow to the confirmed diabetes linear-regression
+project when that project's actual files are locally available. Weeks beginning
+November 23, November 30, and December 7 build the workflow. The week beginning
+December 14 is an independent checkpoint with limited scaffolding and no new
+major concept.
+
+Evidence targets are vectorized prediction/error columns, complete-record
+failure analysis, validation and structured summaries, an SQL-equivalent
+explanation or query, and an independent evaluation artifact. Do not invent
+the diabetes project's schema or create a replacement project while its
+implementation is absent.
+
 ## Current status
+
+- December 18 Friday application review: no student edit, saved output,
+  reflection, or new commit appeared after Wednesday, so Lesson 14 remains
+  incomplete and no advancement is justified. The existing pipeline still
+  compiles; `scores.csv` still fails on data row 8 at the raw text `eight`,
+  while the loader still lacks row-aware conversion errors and `0..100` range
+  validation. The underlying report logic continues to produce the expected
+  seven-record results with `scores_valid.csv`. Today's 90–120 minute project
+  application stays at this single ingestion-contract boundary: preserve the
+  initial traceback, add row-aware non-integer and range errors, rerun the
+  malformed and valid paths, and exercise one temporary out-of-range case
+  outside repository fixtures. Submit the edited script, three outputs, a
+  brief accumulator-invariant/ML-data-quality explanation, time spent, and
+  help used. This is the final independent-checkpoint session of the November
+  23–December 18 cycle; review this evidence before closing the cycle or
+  setting a new monthly objective. No pandas, SQL, diabetes schema, new file,
+  or parallel assignment is opened. The unrelated pytest baseline remains
+  five passes and seven expected failures in the retired Lesson 8 starter.
+
+- December 16 Wednesday active-lesson review: the student-confirmed canonical
+  position is Lesson 14, supported by the existing
+  `lesson_09_score_pipeline.py`; the prior Lesson 20 cycle is historical and
+  no longer active. The script has meaningful loader, report, and presentation
+  boundaries and its report logic produces the expected seven-record results
+  when given `scores_valid.csv`. Running it unchanged with the committed
+  `scores.csv` stops at data row 8 (`Gam,eight`) with Python's raw integer
+  conversion traceback. The loader does not yet add required row context and
+  does not reject integer scores outside `0..100`, so Lesson 14 is not complete.
+  Today's 60–90 minute independent debugging block stays inside the same script:
+  preserve the first traceback, add row-aware non-integer and range errors,
+  rerun the committed malformed path, run the valid path with
+  `scores_valid.csv`, and exercise one temporary out-of-range case without
+  changing project fixtures. Submit the edited script, all three outputs, time
+  spent, and help used. No new lesson, pandas extension, SQL work, or parallel
+  project artifact is opened. Next review must inspect this evidence before
+  addressing any remaining acceptance criteria or recording completion.
+
+- December 14 Monday independent-checkpoint review: no student-created
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  new commit, or local diabetes-project implementation appeared after Friday.
+  The Lesson 20 example and completed Lesson 12 report still compile and run.
+  Pytest remains at 5 passes and 7 historical failures confined to the retired
+  untouched Lesson 8 starter, so those failures are not advancement gates.
+  Lesson 20 remains the sole active assignment. Because this is the fourth
+  week of the November 23–December 18 cycle, today's 60–90 minute work is an
+  independent checkpoint with no new major concept, starter, signatures, or
+  tests. In the existing Lesson 20 script, independently load the supplied CSV,
+  enforce exactly the four source labels regardless of order, report missing
+  and unexpected labels separately, print the valid ordered labels and `(8,
+  4)`, and demonstrate one in-memory missing-label case without editing the
+  fixture. Submit the saved script, exact output or first complete traceback,
+  diagnostic if reached, a brief set-versus-row-identity explanation, time
+  spent, and help used. Numeric conversion, prediction, residuals, summaries,
+  SQL, fitting, and a new artifact remain deferred. Next review must inspect
+  this checkpoint evidence before ending the cycle or advancing.
+
+- December 11 Friday application review: no student-created
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  new commit, or local diabetes-project implementation appeared after
+  Wednesday. The Lesson 20 example and completed Lesson 12 report still compile
+  and run. Pytest remains at 5 passes and 7 historical failures confined to the
+  retired untouched Lesson 8 starter, so those failures are not advancement
+  gates. Lesson 20 remains the sole active assignment. Today's 90–120 minute
+  project application narrows the work to one reviewable schema boundary in
+  the existing script: independently load the supplied CSV, require exactly
+  the four source labels, report missing and unexpected labels separately,
+  print the valid ordered labels and `(8, 4)`, and exercise one temporary
+  missing-label diagnostic without editing the fixture. Submit the nonempty
+  saved script plus exact output or the first complete traceback, time spent,
+  and help used. Set comparison is expected `O(c)` time and `O(c)` auxiliary
+  space; loading is `O(n)` time and the table uses `O(n)` space. Numeric
+  conversion, prediction, residuals, summaries, SQL, fitting, and a new
+  artifact remain deferred. Next review must inspect this saved first-run
+  evidence before advancement or the December checkpoint.
+
+- December 9 Wednesday practice review: no student-created
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  new commit, or local diabetes-project implementation appeared after Monday.
+  The Lesson 20 example and completed Lesson 12 report still compile and run.
+  Pytest remains at 5 passes and 7 historical failures confined to the retired
+  untouched Lesson 8 starter, so those failures are not advancement gates.
+  Lesson 20 remains the sole active assignment. Today's 60–90 minute
+  independent debugging and retrieval block keeps Monday's schema boundary:
+  predict the ordered labels and shape, independently load the supplied CSV,
+  compare exact label sets, and report missing and unexpected labels
+  separately on failure. From a main guard, print the valid ordered labels and
+  `(8, 4)`, then perform one temporary missing-label diagnostic without editing
+  the fixture. The minimum evidence is the saved script plus exact output or
+  the first complete traceback. Set differences use expected `O(c)` time and
+  `O(c)` auxiliary space; loading remains `O(n)` time and `O(n)` table space.
+  Numeric conversion, prediction, residuals, summaries, SQL, fitting, and a new
+  artifact remain deferred. Next review must inspect the saved script and
+  first-run evidence before advancement.
+
+- December 7 Monday support review: no student-created
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  new commit, or local diabetes-project implementation appeared after Friday.
+  The Lesson 20 example and completed Lesson 12 report still compile and run.
+  Pytest remains at 5 passes and 7 historical failures confined to the retired
+  untouched Lesson 8 starter, so those failures are not advancement gates.
+  Lesson 20 remains the sole active assignment. Today's 60–90 minute focused
+  concept is fail-fast schema validation: create the existing script, load the
+  supplied CSV in one independently designed function, require exactly the four
+  source labels by set comparison, and print ordered labels plus shape from a
+  main guard. The minimum evidence is that saved script and exact output or the
+  first complete traceback. Only after this passes may the student add an
+  empty-table check. Numeric conversion, range validation, prediction,
+  residuals, summaries, SQL, fitting, and a new artifact remain deferred.
+  Label validation is `O(c)` expected time and `O(c)` auxiliary space for `c`
+  columns; loading remains `O(n)` time and `O(n)` table space. Next review must
+  inspect the saved script and its first-run evidence before advancement.
+
+- December 4 Friday application review: no student-created
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  new commit, or local diabetes-project implementation appeared after
+  Wednesday. The Lesson 20 example and completed Lesson 12 report still run;
+  relevant files compile. Pytest remains at 5 passes and 7 historical failures
+  confined to the retired untouched Lesson 8 starter. Lesson 20 remains the
+  sole active assignment. Today's 90–120 minute project slice is the observable
+  evaluation-table boundary: create the existing script, implement one
+  independently designed loader/validator for the supplied four-column CSV,
+  and print shape, ordered labels, index, and dtypes from a main guard. Stop at
+  and preserve the first complete failure. Only after that boundary passes may
+  the student create an unassigned prediction Series, verify index equality,
+  and check Amina `55.5`, Grace `71.25`, and Hugo `80.5`. This connects to the
+  confirmed diabetes project through the general requirement that targets and
+  predictions retain observation identity without inventing its absent schema.
+  Loading/validation is `O(n)` time and the fixed-width table is `O(n)` space.
+  Residuals, summaries, SQL, fitting, and new artifacts remain deferred. Next
+  review must inspect the saved script and exact output or traceback.
+
+- December 2 Wednesday practice review: no student-created
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  new commit, or local diabetes-project implementation appeared after Monday.
+  The Lesson 20 example and completed Lesson 12 report still run. The baseline
+  remains 5 passing and 7 failing tests; the failures are confined to the
+  retired untouched Lesson 8 starter and are not advancement gates. Lesson 20
+  remains the sole active assignment. Today's 60–90 minute independent
+  debugging block has one required checkpoint: create the existing script,
+  load `lesson-08-student-data.csv`, require exactly the four source labels
+  regardless of order, visibly convert the three numeric columns, and print
+  shape, ordered labels, index, and dtypes. Predict those observations before
+  running, then stop at the first mismatch and submit the saved script plus its
+  last correct output or complete traceback. Only if this passes, create an
+  unassigned vectorized prediction Series, verify its index against the table,
+  and check Amina `55.5`, Grace `71.25`, and Hugo `80.5`. Residuals, summaries,
+  SQL, fitting, and a new lesson remain deferred. Loading and conversion are
+  `O(n)` time and the fixed-width table is `O(n)` space. Next review must
+  inspect the saved script and output/failure before advancement.
+
+- November 30 Monday support review: no new commit,
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  or local diabetes-project implementation appeared after Friday. The separate
+  Lesson 20 example and completed Lesson 12 report still run successfully. The
+  test baseline remains 5 passes and 7 failures, all seven in the retired
+  untouched Lesson 8 starter and not advancement gates. Lesson 20 remains the
+  sole active assignment; Lesson 21, SQL, model fitting, and a parallel project
+  artifact remain closed. Today's focused 60–90 minute support concept is an
+  observable pandas table contract: create the existing Lesson 20 script with
+  a main guard and one loading/validation function, read the supplied CSV,
+  require the four source labels, convert numeric fields visibly, and print
+  shape, ordered labels, and index. The minimum evidence is that saved script
+  through the metadata output or its first complete traceback. Only after that
+  boundary is correct may the student compute an unassigned vectorized
+  prediction Series and verify its index plus Amina `55.5`, Grace `71.25`, and
+  Hugo `80.5`. Residuals and summaries remain deferred until actual work can be
+  reviewed. Loading/validation is `O(n)` time and the fixed-width table uses
+  `O(n)` space. Next review must inspect the saved script and output/failure
+  before advancement.
+
+- November 27 Friday application review: no new commit,
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  or local diabetes-project implementation appeared after Wednesday. The
+  separate Lesson 20 vectorization example and completed Lesson 12 pandas
+  report both run successfully. The test baseline remains 5 passes and 7
+  failures, all seven in the retired untouched Lesson 8 starter and not
+  advancement gates. Lesson 20 remains the sole active assignment. Today's
+  90–120 minute project-style vertical slice uses the same script and supplied
+  hand-checkable regression table: document input/output/derived columns and
+  the row-identity invariant; load and inspect shape, labels, and index; assign
+  vectorized prediction, residual, and squared-error columns while checking
+  alignment after each boundary; print all eight complete rows; then, only if
+  correct, return the structured summary and complete worst-error row. The
+  acceptance oracles remain count `8`, MSE `4.234375`, mean residual `-1.75`,
+  within-five count `8`, and worst row Ben. Add only generic transfer notes
+  about prediction input, observation-aligned residuals, and failure analysis;
+  do not invent the absent diabetes schema, split, features, or results. The
+  minimum evidence is the saved script through loading plus its last correct
+  output or first complete failure. SQL, fitting, splitting, grouping, a new
+  lesson, and a parallel artifact remain deferred. Next review must inspect
+  that actual script and evidence before advancement.
+
+- November 25 Wednesday practice review: no new commit,
+  `lesson_20_pandas_residual_report.py`, saved output, traceback, quiz response,
+  or local diabetes-project implementation appeared after Monday. The separate
+  Lesson 20 example and completed Lesson 12 report both compile and run. The
+  test baseline remains 5 passes and 7 failures, all seven in the retired
+  untouched Lesson 8 starter and not advancement gates. Lesson 20 therefore
+  remains the sole active assignment; no SQL extension, new numbered lesson,
+  or project schema is opened. Today's 60–90 minute independent practice uses
+  three checkpoints in the same Lesson 20 script: (1) load and validate the
+  source table, then print its shape, ordered labels, and index; (2) compute
+  only the vectorized `prediction` Series, then inspect its length/index and
+  the known Amina/Grace/Hugo values; (3) assign that Series and compute
+  `residual` and `squared_error`, checking after each assignment that row count,
+  order, and index remain unchanged. Predict each checkpoint result before
+  running, save after each boundary, and stop at the first mismatch. The
+  minimum review evidence is the saved script through checkpoint 1 plus its
+  last correct output or first complete failure. Summary statistics and the
+  worst complete row are attempted only after all three derived columns align.
+  Retrieval review asks why equal lengths alone do not prove alignment, what a
+  negative residual means, and why SQL computed expressions preserve one
+  result per selected row. Each column operation is `O(n)` time and its stored
+  Series uses `O(n)` space. Next review must inspect the actual script and its
+  output/failure before advancement.
+
+- November 23 Monday advancement review: commit `03a5621` is genuine Lesson 13
+  completion evidence. `lesson_8_csv_code.py` compiles, and its loader,
+  copy-before-transform evaluator, and one-pass summary independently reproduce
+  count `8`, MSE `4.234375`, mean residual `-1.75`, within-five count `8`, and
+  worst student `Ben`. The completed Lesson 12 report also compiles and runs.
+  The test baseline remains 5 passes and 7 failures, all seven in the explicitly
+  retired untouched Lesson 8 starter and not advancement gates. The historical
+  September checkpoint is closed by explicit advancement, and no local
+  diabetes-project implementation/schema exists. Advancement is justified.
+  Lesson 20 is the canonical first lesson after Lesson 13; number 20 preserves
+  historical Lessons 14–19 and does not imply six later completions. Today's
+  60–90 minute concept is pandas index-aligned vectorized prediction, residual,
+  and squared-error columns using verified Lesson 13 data/formula. Submit
+  `lesson_20_pandas_residual_report.py` plus valid output or the first complete
+  failure. No row-wise loop/`apply`, fitting, splitting, grouping, scikit-learn,
+  or invented diabetes schema is part of today's work.
 
 - November 21 student-requested Lesson 13 completion: reviewed and executed the
   core loader, evaluator, and one-pass summary in `lesson_8_csv_code.py`. The
