@@ -24,7 +24,7 @@ rather than copied solutions. Record the plan, tool rationale, code/output,
 help needed, and next review target alongside completion evidence.
 
 
-Last updated: 2026-12-18
+Last updated: 2026-12-23
 
 ## Active lesson
 
@@ -127,6 +127,41 @@ the diabetes project's schema or create a replacement project while its
 implementation is absent.
 
 ## Current status
+
+- December 23 Wednesday practice review: no student edit, captured output,
+  reflection, or commit appeared after Monday. Re-running both implementations
+  confirms that `lesson_09_asgn.py` still identifies `Gam,eight` as physical
+  row `9` and relies on implicit exception context, while the canonical
+  `lesson_09_score_pipeline.py` still emits the raw conversion error. Both
+  compile; the Lesson 14 example and completed Lesson 12 report run; pytest
+  remains at the known baseline of five passes and seven historical failures
+  in the retired Lesson 8 starter. Lesson 14 therefore remains the sole active
+  work. Today's 60–90 minute independent debugging/retrieval block narrows the
+  task to consolidating the already-written loader into the canonical script,
+  numbering logical data rows from one, explicitly chaining the conversion
+  cause, and capturing malformed plus valid runs. The temporary out-of-range
+  case is attempted only after those two paths work. Reporting changes,
+  pandas, SQL, the diabetes-project transfer, and a new monthly objective stay
+  deferred until this evidence is reviewed.
+
+- December 21 Monday submission review: commit `3ab07c3` adds
+  `lesson_09_asgn.py`, whose `load_data` function is genuine partial Lesson 14
+  evidence. It opens the file once, validates an exact `Name`/`Score` schema,
+  checks missing and blank names, converts scores, rejects values outside
+  `0..100`, rejects empty data, and returns the seven aligned records from
+  `scores_valid.csv`. The file compiles, but running its committed main path on
+  `scores.csv` reports physical line `9` rather than logical data row `8`, and
+  the contextual conversion error has no explicit chained cause. The improved
+  loader was also placed in a parallel `lesson_09_asgn.py` while the canonical
+  `lesson_09_score_pipeline.py` remains unchanged and still emits the raw
+  conversion traceback. Lesson 14 and the independent checkpoint therefore
+  remain incomplete. Today's 60–90 minute focused support is only error
+  provenance: consolidate the loader into the canonical script, number data
+  rows from one, explicitly chain the integer-conversion cause, and preserve
+  malformed, valid, and temporary out-of-range evidence. Defer `process_data`,
+  reporting changes, pandas, SQL, and a new monthly objective until this work
+  is reviewed. The repository baseline remains five passing tests and seven
+  expected failures in the retired Lesson 8 starter.
 
 - December 18 Friday application review: no student edit, saved output,
   reflection, or new commit appeared after Wednesday, so Lesson 14 remains

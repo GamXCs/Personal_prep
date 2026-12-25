@@ -295,6 +295,84 @@ the short invariant/ML explanation, time spent, and help used. If blocked,
 stop after the first complete failure and submit that evidence; do not widen
 the assignment. Blank-name and header diagnostics remain later review items.
 
+## Monday focused support — December 21
+
+The new `lesson_09_asgn.py` contains genuine progress: `load_data` opens the
+CSV once, validates the schema and names, converts scores, rejects values
+outside `0..100`, rejects empty data, and returns all seven records from
+`scores_valid.csv`. Preserve that work. Do not implement `process_data` or
+`report` today, and do not open another lesson.
+
+Today's focused concept is **error provenance at an ingestion boundary**. A
+validation error should identify the logical data record while retaining the
+lower-level exception that explains the failed conversion. Complete one
+60–90 minute milestone:
+
+1. Move or carefully merge the improved loader into the canonical
+   `lesson_09_score_pipeline.py`; do not leave two competing implementations.
+2. Number CSV **data rows** from `1`, independently of physical file lines.
+   Therefore `Gam,eight` is data row `8`, even though it is on physical line
+   `9` after the header.
+3. When integer conversion fails, raise the contextual `ValueError` using
+   explicit exception chaining (`raise ... from ...`). The message must include
+   data row `8` and the rejected text `eight`.
+4. Run the canonical loader on `scores.csv` and preserve the complete
+   traceback. Confirm that it shows both the original integer-conversion error
+   and the contextual validation error.
+5. Run the same canonical loader on `scores_valid.csv` and show that it returns
+   seven aligned name/score records. Then exercise one temporary out-of-range
+   input outside the repository fixtures and preserve that error.
+
+Why this matters for ML: the contextual error locates the rejected observation,
+while the chained cause distinguishes parsing failure from a later validation
+rule. A rejected row must not be appended, so the retained records still satisfy
+the loader contract. The scan remains `O(n)` time and the returned records use
+`O(n)` space.
+
+Submit the canonical edited script, the malformed traceback, the valid result,
+the temporary out-of-range error, a two-sentence explanation of logical data
+row versus physical line and exception chaining, time spent, and help used.
+Stop there so this boundary can be reviewed before the reporting functions are
+extended.
+
+## Wednesday independent debugging — December 23
+
+No new implementation or run evidence appeared after Monday, so do not extend
+the report or begin another lesson. Work independently on the same ingestion
+boundary for 60–90 minutes, using the code you already wrote in
+`lesson_09_asgn.py` as evidence rather than starting over.
+
+1. From memory, write two short predictions before running anything: which
+   logical data row contains `eight`, and what two exception layers a chained
+   traceback should show.
+2. Consolidate the improved loading behavior into the canonical
+   `lesson_09_score_pipeline.py`. Preserve its working report functions; do not
+   implement the empty functions in the parallel assignment file.
+3. Enumerate CSV data records from `1`, so the header is excluded and
+   `Gam,eight` is data row `8`. On failed integer conversion, raise a contextual
+   `ValueError` containing the row and rejected text, explicitly using
+   `raise ... from ...` to retain the original conversion error.
+4. Run the canonical program with `scores.csv` and save the complete
+   traceback. Check it against both predictions from step 1. Stop and submit
+   this first complete failure if the traceback is not yet correct.
+5. After the malformed path is correct, run the same canonical pipeline with
+   `scores_valid.csv`. Save the full report and verify count `7`, mean `84.29`,
+   highest `Emma (98)`, above-mean names `Alice, Bob, Emma, Grace`, and bands
+   `2, 3, 1, 1`.
+6. Only if both paths pass, create one temporary out-of-range input outside the
+   repository fixtures and confirm that its logical data row is reported. Do
+   not add another permanent file.
+
+Retrieval explanation: state why a rejected record must never be appended,
+why logical data-row numbering is more useful to a data consumer than physical
+line numbering here, and what information exception chaining preserves. The
+loader remains an $O(n)$ scan and the returned validated records require
+$O(n)$ space.
+
+Submit the canonical edited script, malformed traceback, valid report, optional
+out-of-range output if reached, your three-part explanation, time spent, and
+help used. This is the evidence required before Lesson 14 can close.
+
 ## Submission checklist
 
 - `lesson_09_score_pipeline.py`
